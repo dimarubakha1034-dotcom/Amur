@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
@@ -15,12 +15,17 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - uses: android-actions/setup-android@v3
+
       - name: Extract source
         run: unzip -q Amur-0.1.1-source.zip -d source
 
       - name: Install Android SDK
         run: |
-          sdkmanager "platforms;android-36" "ndk;28.2.13676358" "cmake;3.22.1"
+          sdkmanager "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "ndk;28.2.13676358" \
+            "cmake;3.22.1"
 
       - name: Build APK
         run: |
@@ -35,4 +40,3 @@ jobs:
           name: Amur-APK
           path: source/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          
