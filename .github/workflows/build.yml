@@ -17,7 +17,7 @@ jobs:
 
       - name: Extract source
         run: |
-          unzip -q Amur-0.1.2-source.zip -d source
+          unzip -q Amur-0.1.4-source.zip -d source
           find source -exec touch {} +
 
       - name: Install Android SDK
