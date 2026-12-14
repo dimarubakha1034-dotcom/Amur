@@ -16,7 +16,9 @@ jobs:
           java-version: '21'
 
       - name: Extract source
-        run: unzip -q Amur-0.1.1-source.zip -d source
+        run: |
+          unzip -q Amur-0.1.1-source.zip -d source
+          find source -exec touch {} +
 
       - name: Install Android SDK
         run: |
@@ -39,6 +41,7 @@ jobs:
           test -n "$WRAPPER"
           cd "$(dirname "$WRAPPER")"
           chmod +x gradlew
+          find . -type d -name .cxx -prune -exec rm -rf {} +
           ./gradlew assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
